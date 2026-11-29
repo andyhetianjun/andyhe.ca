@@ -44,14 +44,22 @@ The site is a handful of pages, so there's no framework and no build tool. `buil
 
 - **What I'm listening to** (`functions/api/now-playing.js`). The player shows the song playing right now, or the last one played.
 - **My Spotify Wrapped** (`wrapped.js`, `functions/api/wrapped.js`). This grew out of my project [Monthly Spotify Wrapped](https://github.com/andyhetianjun/monthly-wrapped). A button under the player opens a card with:
-  - my top songs and artists for the last 4 weeks, 6 months or year;
-  - my top decade and genres, and how many different artists are in my top 50;
-  - my #1 song, playable right in the card.
-  - The card takes its colour from my #1 album cover, the way Spotify's own Wrapped changes colour.
-  - The button only appears once real numbers have loaded, so no one sees an empty card.
-  - Spotify's 2026 rules removed a lot of data for small apps, and many artists no longer have genres. So every number comes from just two calls (top songs and top artists). When genres are missing, the card shows the artist with the most songs in my top 50 instead.
-  - Results are kept for 6 hours, which stays well inside Spotify's limits.
-  - Visitors never sign in to anything. Only songs and artists are linked, never the account.
+  - my top 5 songs and artists for the last 4 weeks, 6 months or year, and my #1 song playable right in the card (both carried over from the original project);
+  - **minutes listened** in that window;
+  - **plays of my #1 song**;
+  - my **longest daily listening streak**;
+  - a **listening clock** showing which hours of the day I listen most.
+  - **Real numbers, not rankings.** Spotify's API only gives a ranked list of top songs and artists, with no counts. I didn't want stats that were just rankings dressed up as numbers, so every number on the card comes from a log of what I actually played.
+  - **Site colours.** My original project took its colours from the #1 album cover. Here the card stays midnight and gold, so it looks like part of the site.
+  - **No empty card.** The button only appears once real numbers have loaded.
+  - **Genres can be blank.** Spotify often leaves genres out now. When an artist has none, the card shows how many of my top songs they're on.
+  - **Private.** Visitors never sign in to anything. Only songs and artists are linked, never the account.
+- **The listening log** (`lib/plays.js`, `functions/api/spotify-log.js`, `workers/spotify-log`). Spotify's API has no play counts or minutes, and "recently played" only remembers the last 50 songs.
+  - So every 30 minutes, a small worker asks the site to save any new plays to the database. 50 songs is about 2.5 hours of music, so nothing is missed between saves.
+  - Spotify doesn't say how long a song played, only when it finished. A song can't have played longer than the time since the one before it finished, so each play counts as the shorter of its length and that gap. Skipped songs only count the time they were on.
+  - The worker doesn't hold any Spotify keys. It only sends a shared key to the site, and the site does the work.
+  - Older plays can be filled in once from a Spotify data download (`scripts/import_spotify_history.py`). That script skips plays under 30 seconds, the same rule Spotify uses, so old and new numbers mean the same thing.
+  - Until the log covers a whole window, the card says when counting started.
 - **Connecting Spotify** (`functions/api/spotify-connect.js`, `functions/spotify-callback.js`, `lib/spotify.js`). I approve the site once, and it saves its own sign-in to the database. There's nothing to copy and paste. The approval link only works when made by the site.
 
 ### Testing on the real domain
@@ -71,13 +79,14 @@ While I build, `andyhe.ca` shows an "I'm working on it!" page. The real site liv
 | `functions/` | Cloudflare Pages Functions (the `/api` endpoints, the password gate) |
 | `lib/` | Code shared by the functions and the worker |
 | `workers/hevy-sync/` | The hourly Hevy job |
+| `workers/spotify-log/` | The 30-minute Spotify log job |
 | `db/` | Database tables and one-time fixes |
-| `scripts/` | One-time importers for Hevy and Strava exports |
+| `scripts/` | One-time importers for Hevy, Strava and Spotify downloads |
 | `coming-soon/` | The public "working on it" page |
 
 ## Running it
 
 - `sh build.sh` builds `dist/`, which goes to Cloudflare Pages.
-- Keys are encrypted environment variables in Cloudflare, never in this repo: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` and `TEST_PASSWORD`.
+- Keys are encrypted environment variables in Cloudflare, never in this repo: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `TEST_PASSWORD`, and `LOG_KEY` (shared with the spotify-log worker).
 - The database is bound as `DB`. Its tables are in `db/schema.sql`.
-- Exports from Hevy and Strava stay in `data/`, which is never committed.
+- Exports from Hevy, Strava and Spotify stay in `data/`, which is never committed.

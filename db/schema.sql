@@ -48,3 +48,15 @@ CREATE TABLE IF NOT EXISTS app_tokens (
   value TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
+
+-- Every song played on Spotify, saved every 30 minutes from "recently played"
+-- (Spotify only remembers the last 50 plays, so the site keeps its own log).
+-- Older plays can be filled in once from a Spotify data download (scripts/import_spotify_history.py).
+CREATE TABLE IF NOT EXISTS plays (
+  played_at TEXT PRIMARY KEY,     -- UTC, when the song finished
+  track_id TEXT,                  -- Spotify track id (missing in the basic data download)
+  track TEXT NOT NULL,
+  artist TEXT NOT NULL,           -- main artist
+  ms INTEGER NOT NULL,            -- how long it played (estimated for logged plays, exact from downloads)
+  source TEXT NOT NULL            -- 'log' or 'download'
+);

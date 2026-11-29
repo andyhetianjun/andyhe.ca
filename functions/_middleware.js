@@ -10,7 +10,8 @@ export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
   const path = url.pathname;
-  const gated = path === "/testing" || path.startsWith("/testing/") || path.startsWith("/api/");
+  // /api/spotify-log is called by the 30-minute worker, which can't sign in; it checks its own key.
+  const gated = path !== "/api/spotify-log" && (path === "/testing" || path.startsWith("/testing/") || path.startsWith("/api/"));
   if (!gated) return next();
 
   if (path === "/testing") return Response.redirect(url.origin + "/testing/", 301);

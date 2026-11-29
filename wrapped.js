@@ -1,15 +1,17 @@
 // Andy's Spotify Wrapped, opened from "What I'm listening to now!".
-// Grown from his Monthly Spotify Wrapped project: top songs and artists, top decade,
-// genres and artist count, now with three time ranges, cover art, artist photos,
-// a decade breakdown, the #1 song playable, and colours taken from the #1 cover.
+// Grown from his Monthly Spotify Wrapped project (top songs and artists, the #1 song playable),
+// now with three time ranges, minutes listened, plays of the #1 song, his longest daily
+// listening streak and a listening clock.
 //
 // Why it works this way:
 // - It opens as a card over the home page instead of a new page, so the home page stays
 //   one screen and the music section stays small until someone wants more.
 // - The button only appears once real numbers have loaded. A visitor never sees an empty
 //   or broken card if Spotify is down or not connected.
-// - The card takes its colour from the #1 album cover, the way Spotify's own Wrapped
-//   changes colour, but keeps it light enough to read on the midnight background.
+// - It stays in the site's midnight and gold instead of taking colours from album covers,
+//   so it looks like part of the site rather than a different app.
+// - The numbers are things that really happened (minutes, plays, days in a row, hours of
+//   the day), not rankings dressed up as stats.
 // - The other two time ranges load in the background as soon as the card opens, so
 //   switching tabs is instant.
 (function () {
@@ -32,47 +34,11 @@
     return p;
   }
 
-  // ---- Colours from the #1 cover (falls back to gold) ----
-  function accentFrom(url) {
-    return new Promise(function (resolve) {
-      if (!url) return resolve(null);
-      var img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = function () {
-        try {
-          var c = document.createElement("canvas"); c.width = c.height = 24;
-          var x = c.getContext("2d"); x.drawImage(img, 0, 0, 24, 24);
-          var d = x.getImageData(0, 0, 24, 24).data, best = null, bestScore = -1;
-          for (var i = 0; i < d.length; i += 4) {
-            var hsl = toHsl(d[i], d[i + 1], d[i + 2]), score = hsl[1] * (1 - Math.abs(hsl[2] - 0.5));
-            if (hsl[1] > 0.3 && hsl[2] > 0.2 && hsl[2] < 0.85 && score > bestScore) { bestScore = score; best = hsl; }
-          }
-          if (!best) return resolve(null);
-          // Bright enough to read on the midnight card.
-          resolve("hsl(" + Math.round(best[0] * 360) + " " + Math.round(Math.min(best[1], 0.75) * 100) + "% " + Math.round(Math.max(best[2], 0.66) * 100) + "%)");
-        } catch (e) { resolve(null); }
-      };
-      img.onerror = function () { resolve(null); };
-      img.src = url;
-    });
-  }
-  function toHsl(r, g, b) {
-    r /= 255; g /= 255; b /= 255;
-    var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min, h = 0, s = 0;
-    if (d) {
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-      h /= 6;
-    }
-    return [h, s, l];
-  }
-
   // ---- The dialog ----
   var dlg, inner, current = "short_term";
   function build() {
     dlg = el("dialog", "wrapped");
     dlg.setAttribute("aria-labelledby", "wr-title");
-    dlg.appendChild(el("div", "wr-bg"));
     inner = el("div", "wr-inner");
     dlg.appendChild(inner);
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
@@ -129,31 +95,7 @@
     }), true));
     inner.appendChild(grid);
 
-    var stats = el("dl", "wr-stats");
-    var facts = [["Top decade", d.top_decade || "–"], ["Different artists in my top " + d.songs_counted + " songs", String(d.unique_artists)]];
-    if (d.genres && d.genres[0]) facts.push(["Top genre", cap(d.genres[0])]);
-    if (d.most_songs) facts.push(["Most songs in my top " + d.songs_counted + " (" + d.most_songs.songs + ")", d.most_songs.name]);
-    facts.forEach(function (p) { var w = el("div"); w.appendChild(el("dt", null, p[0])); w.appendChild(el("dd", null, p[1])); stats.appendChild(w); });
-    inner.appendChild(stats);
-
-    if (d.decades && d.decades.length) {
-      var dec = el("div", "wr-decades");
-      dec.appendChild(el("p", "wr-label", "When my top songs came out"));
-      var bar = el("div", "wr-bar");
-      var max = Math.max.apply(null, d.decades.map(function (x) { return x.share; }));
-      d.decades.forEach(function (x) {
-        if (!x.share) return;
-        var seg = el("span"); seg.style.flexGrow = x.share; seg.style.opacity = (0.35 + 0.65 * x.share / max).toFixed(2);
-        seg.title = x.decade + ": " + x.share + "%";
-        bar.appendChild(seg);
-      });
-      dec.appendChild(bar);
-      var lab = el("div", "wr-bar-labels");
-      // Small slices get no label (it wouldn't fit); hovering the bar still shows them.
-      d.decades.forEach(function (x) { if (!x.share) return; var s = el("span", null, x.share >= 12 ? x.decade + " " + x.share + "%" : ""); s.style.flexGrow = x.share; lab.appendChild(s); });
-      dec.appendChild(lab);
-      inner.appendChild(dec);
-    }
+    if (d.listening) inner.appendChild(listening(d.listening, d.tracks[0]));
 
     if (d.genres && d.genres.length > 1) {
       var g = el("ul", "wr-genres");
@@ -174,13 +116,57 @@
     foot.appendChild(document.createTextNode("Built from my project "));
     var a = el("a", null, "Monthly Spotify Wrapped"); a.href = REPO; a.target = "_blank"; a.rel = "noopener";
     foot.appendChild(a);
-    foot.appendChild(document.createTextNode(". Numbers come straight from Spotify and update every few hours."));
+    foot.appendChild(document.createTextNode(". Songs and artists come straight from Spotify; minutes, plays and times come from my own log of every song played. Updates every hour."));
     inner.appendChild(foot);
 
-    var top = d.tracks[0] || {};
-    dlg.querySelector(".wr-bg").style.backgroundImage = top.big_image ? "url(\"" + top.big_image.replace(/"/g, "") + "\")" : "";
-    dlg.style.removeProperty("--wr-accent");
-    accentFrom(top.image).then(function (c) { if (c && current === range) dlg.style.setProperty("--wr-accent", c); });
+  }
+
+  // Minutes listened, plays of the #1 song, longest streak, and the listening clock.
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function hourName(h) { return (h % 12 || 12) + (h < 12 ? " am" : " pm"); }
+  function listening(L, top) {
+    var box = el("section", "wr-listen");
+    var stats = el("dl", "wr-stats");
+    var facts = [[L.minutes.toLocaleString("en-CA"), "Minutes listened"]];
+    if (L.top_plays && top) facts.push([L.top_plays + (L.top_plays === 1 ? " play" : " plays"), "Of my #1 song, " + top.name]);
+    if (L.streak) facts.push([L.streak + (L.streak === 1 ? " day" : " days"), "Longest listening streak"]);
+    facts.forEach(function (f) { var w = el("div"); w.appendChild(el("dt", null, f[1])); w.appendChild(el("dd", null, f[0])); stats.appendChild(w); });
+    box.appendChild(stats);
+
+    // A single-colour bar per hour: one series, so no legend; the label names it.
+    var max = Math.max.apply(null, L.clock), peak = L.clock.indexOf(max);
+    if (max > 0) {
+      var clock = el("div", "wr-clock");
+      var head = el("p", "wr-label");
+      var title = el("span", null, "When I listen"), read = el("span", "wr-read");
+      var resting = "Most around " + hourName(peak);
+      read.textContent = resting;
+      head.appendChild(title); head.appendChild(read);
+      clock.appendChild(head);
+      var bars = el("div", "wr-bars");
+      bars.setAttribute("role", "img");
+      bars.setAttribute("aria-label", "Minutes listened by hour of the day. Most around " + hourName(peak) + ".");
+      L.clock.forEach(function (m, h) {
+        var b = el("span", h === peak ? "peak" : null);
+        var fill = el("i"); fill.style.height = Math.max(m > 0 ? 4 : 0, Math.round((m / max) * 100)) + "%";
+        b.appendChild(fill);
+        var say = hourName(h) + ": " + m.toLocaleString("en-CA") + (m === 1 ? " minute" : " minutes");
+        b.title = say;
+        b.onmouseenter = function () { read.textContent = say; };
+        b.onmouseleave = function () { read.textContent = resting; };
+        bars.appendChild(b);
+      });
+      clock.appendChild(bars);
+      var axis = el("div", "wr-axis");
+      ["12 am", "6 am", "12 pm", "6 pm", ""].forEach(function (t) { axis.appendChild(el("span", null, t)); });
+      clock.appendChild(axis);
+      box.appendChild(clock);
+    }
+    if (L.counting_since) {
+      var p = L.counting_since.split("-");
+      box.appendChild(el("p", "wr-label wr-since", "Counting since " + MONTHS[+p[1] - 1] + " " + (+p[2]) + ", " + p[0] + "."));
+    }
+    return box;
   }
 
   function show(range) {
