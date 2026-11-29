@@ -1,0 +1,12 @@
+name = "andyhe-hevy-sync"
+main = "index.js"
+compatibility_date = "2025-06-01"
+workers_dev = false
+
+[triggers]
+crons = ["23 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "andyhe-lifting"
+database_id = "9ef0c34f-8003-46b6-b7b7-f00b0c37a0a6"

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise, Andy He</title>
+<meta name="description" content="Andy He's lifting and running: latest workout, latest run, and every training day.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap wide">
+  <header class="small-mast">
+    <p class="name"><a href="../">Andy He</a></p>
+    <a class="back" href="../">Back to home</a>
+  </header>
+  <main>
+    <h1 class="page">Exercise</h1>
+    <p class="intro">My lifting from Hevy and my runs from Strava.</p>
+
+    <section class="lift-section" aria-labelledby="t-totals">
+      <h2 class="section" id="t-totals">So far</h2>
+      <dl class="tiles" id="totals"><div><dt>Workouts</dt><dd>…</dd></div></dl>
+    </section>
+
+    <section class="lift-section" aria-labelledby="t-latest">
+      <h2 class="section" id="t-latest">Latest</h2>
+      <div class="latest-pair">
+        <div><h3 class="pair-label">Lift</h3><div id="post"><p class="empty">Loading the latest workout…</p></div></div>
+        <div id="run-col" hidden><h3 class="pair-label">Run</h3><div id="run"></div></div>
+      </div>
+    </section>
+
+    <section class="lift-section" aria-labelledby="t-cal">
+      <h2 class="section" id="t-cal">Training days</h2>
+      <p class="note" id="cal-note"></p>
+      <ul class="legend" id="cal-legend">
+        <li><span class="day lift"></span>Lift</li>
+        <li class="run-only" hidden><span class="day run"></span>Run</li>
+        <li class="run-only" hidden><span class="day both"></span>Both</li>
+      </ul>
+      <div class="cal-scroll"><div class="cal" id="cal"></div></div>
+    </section>
+
+    <section class="lift-section" aria-labelledby="t-prog">
+      <h2 class="section" id="t-prog">Strength over time</h2>
+      <p class="note">Estimated one-rep max from my best set each session (sets of 12 reps or fewer).</p>
+      <div class="chips" id="lift-pick" role="tablist" aria-label="Choose a lift"></div>
+      <div class="chart" id="chart"></div>
+      <details class="numbers"><summary>See the numbers</summary><div id="chart-table"></div></details>
+    </section>
+  </main>
+  <footer class="foot">
+    <span>Andy He</span>
+  </footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script src="../workout.js"></script>
+<script src="../muscles.js"></script>
+<script src="../exercise.js"></script>
+</body>
+</html>
