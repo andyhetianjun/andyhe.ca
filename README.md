@@ -97,7 +97,7 @@ I built the site at `andyhe.ca/testing` behind a password, so I could try everyt
 
 ## Running it
 
-- `sh build.sh` builds `dist/`, which goes to Cloudflare Pages.
+- `sh build.sh` builds `dist/`, which goes to Cloudflare Pages. It also stamps each CSS and JS link with a fingerprint of the file (`scripts/version_assets.py`), because Cloudflare lets browsers keep those files for hours; the stamp changes whenever a file does, so visitors always get the latest version.
 - Keys are encrypted environment variables in Cloudflare, never in this repo: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `TEST_PASSWORD`, and `LOG_KEY` (shared with the spotify-log worker).
 - The database is bound as `DB`. Its tables are in `db/schema.sql`.
 - Exports from Hevy, Strava and Spotify stay in `data/`, which is never committed.
