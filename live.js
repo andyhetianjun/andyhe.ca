@@ -37,11 +37,13 @@
   Workout.load().then(function (res) {
     if (!res || !res.workout) return;
     var s = Workout.summary(res.workout);
+    lift.appendChild(el("p", "now-label", "My most recent workout"));
     var a = el("a", "strip");
     a.href = "exercise/";
     a.appendChild(el("span", "plate-badge", String(s.sets)));
     var txt = el("div");
-    txt.appendChild(el("p", "what", "Latest workout, " + Workout.when(res.workout.start_time).toLowerCase()));
+    var when = Workout.when(res.workout.start_time);
+    txt.appendChild(el("p", "what", when.charAt(0).toUpperCase() + when.slice(1)));
     txt.appendChild(el("p", "title", res.workout.title));
     txt.appendChild(el("p", "sub", s.sets + " sets in " + s.mins + " minutes, " + s.volume.toLocaleString("en-CA") + " lb lifted"));
     a.appendChild(txt);

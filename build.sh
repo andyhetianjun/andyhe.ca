@@ -8,6 +8,6 @@ rm -rf dist
 mkdir -p dist/testing
 cp coming-soon/index.html dist/index.html
 cp favicon.svg dist/
-for f in index.html Andy_He_Resume.pdf exercise.js muscles.js wrapped.js style.css photos.js album.js workout.js live.js home.js favicon.svg; do cp "$f" dist/testing/; done
-cp -R assets photos exercise lifting reflection projects dist/testing/
+for f in index.html Andy_He_Resume.pdf projects.js exercise.js muscles.js wrapped.js style.css photos.js album.js workout.js live.js home.js favicon.svg; do cp "$f" dist/testing/; done
+cp -R assets photos exercise lifting projects dist/testing/
 echo "Built dist/"

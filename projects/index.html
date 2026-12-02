@@ -12,71 +12,80 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap pj-wrap">
   <header class="small-mast">
     <p class="name"><a href="../">Andy He</a></p>
     <a class="back" href="../">Back to home</a>
   </header>
   <main>
-    <h1 class="page">Projects</h1>
-    <p class="intro">I like building things I'm curious about, and the world gives me plenty to be curious about.</p>
-
-    <ul class="projects">
-      <li class="proj">
-        <img src="../assets/tidewise.png" width="806" height="1100" alt="Screenshot of the Tidewise eval report" loading="lazy">
-        <div>
-          <h2>Tidewise</h2>
-          <p>A server that lets an AI assistant look up real Canadian tide, water level and marine weather data, with 43 test questions and a checker that catches answers the data doesn't back up.</p>
-          <p class="links"><a href="https://andyhetianjun.github.io/tidewise/">Try it</a><a href="https://github.com/andyhetianjun/tidewise">Code</a></p>
+    <div class="pj">
+      <section class="pj-index" aria-labelledby="pj-title">
+        <h1 class="page" id="pj-title">Projects</h1>
+        <p class="intro">I like building things I'm curious about, and the world gives me plenty to be curious about.</p>
+        <ol class="pj-list">
+      <li class="pj-item" data-name="Tidewise" data-demo="https://andyhetianjun.github.io/tidewise/">
+        <button type="button" class="pj-pick" aria-controls="pj-view"><span class="pj-num">01</span><span class="pj-name">Tidewise</span></button>
+        <div class="pj-more">
+          <ul class="pj-stack"><li>Python</li><li>MCP</li><li>Docker</li></ul>
+          <p class="pj-desc">A server that lets an AI assistant look up real Canadian tide, water level and marine weather data, with 43 test questions and a checker that catches answers the data doesn&#x27;t back up.</p>
+          <p class="links"><a href="https://andyhetianjun.github.io/tidewise/" target="_blank" rel="noopener">Try it</a><a href="https://github.com/andyhetianjun/tidewise" target="_blank" rel="noopener">Code</a></p>
         </div>
       </li>
-      <li class="proj">
-        <img src="../assets/askdocs.png" width="1000" height="1100" alt="Screenshot of the askdocs search demo" loading="lazy">
-        <div>
-          <h2>askdocs</h2>
-          <p>A web app that answers questions about Python's standard library docs and shows which passages the answer came from.</p>
-          <p class="links"><a href="https://andyhetianjun.github.io/askdocs/">Try it</a><a href="https://github.com/andyhetianjun/askdocs">Code</a></p>
+      <li class="pj-item" data-name="askdocs" data-demo="https://andyhetianjun.github.io/askdocs/">
+        <button type="button" class="pj-pick" aria-controls="pj-view"><span class="pj-num">02</span><span class="pj-name">askdocs</span></button>
+        <div class="pj-more">
+          <ul class="pj-stack"><li>TypeScript</li><li>Hybrid search</li><li>Runs in the browser</li></ul>
+          <p class="pj-desc">A web app that answers questions about Python&#x27;s standard library docs and shows which passages the answer came from.</p>
+          <p class="links"><a href="https://andyhetianjun.github.io/askdocs/" target="_blank" rel="noopener">Try it</a><a href="https://github.com/andyhetianjun/askdocs" target="_blank" rel="noopener">Code</a></p>
         </div>
       </li>
-      <li class="proj">
-        <img src="../assets/tabby.png" width="1100" height="900" alt="Screenshot of the Tabby app showing a group's expenses and balances" loading="lazy">
-        <div>
-          <h2>Tabby</h2>
-          <p>A shared-expenses app for your phone: record who paid, split it fairly to the cent, and see the payments that settle everyone up.</p>
-          <p class="links"><a href="https://andyhetianjun.github.io/tabby/">Try it</a><a href="https://github.com/andyhetianjun/tabby">Code</a></p>
+      <li class="pj-item" data-name="Tabby" data-demo="https://andyhetianjun.github.io/tabby/" data-device="phone">
+        <button type="button" class="pj-pick" aria-controls="pj-view"><span class="pj-num">03</span><span class="pj-name">Tabby</span></button>
+        <div class="pj-more">
+          <ul class="pj-stack"><li>TypeScript</li><li>Expo</li><li>Fastify</li></ul>
+          <p class="pj-desc">A shared-expenses app for your phone: record who paid, split it fairly to the cent, and see the payments that settle everyone up.</p>
+          <p class="links"><a href="https://andyhetianjun.github.io/tabby/" target="_blank" rel="noopener">Try it</a><a href="https://github.com/andyhetianjun/tabby" target="_blank" rel="noopener">Code</a></p>
         </div>
       </li>
-      <li class="proj">
-        <img src="../assets/buoycast.png" width="991" height="1100" alt="Screenshot of the buoycast map with a station forecast" loading="lazy">
-        <div>
-          <h2>buoycast</h2>
-          <p>A wave-height forecaster built from real NOAA ocean buoy data, comparing a small neural network with simple guesses.</p>
-          <p class="links"><a href="https://andyhetianjun.github.io/buoycast/">Try it</a><a href="https://github.com/andyhetianjun/buoycast">Code</a></p>
+      <li class="pj-item" data-name="buoycast" data-demo="https://andyhetianjun.github.io/buoycast/">
+        <button type="button" class="pj-pick" aria-controls="pj-view"><span class="pj-num">04</span><span class="pj-name">buoycast</span></button>
+        <div class="pj-more">
+          <ul class="pj-stack"><li>Python</li><li>PyTorch</li><li>NOAA buoy data</li></ul>
+          <p class="pj-desc">A wave-height forecaster built from real NOAA ocean buoy data, comparing a small neural network with simple guesses.</p>
+          <p class="links"><a href="https://andyhetianjun.github.io/buoycast/" target="_blank" rel="noopener">Try it</a><a href="https://github.com/andyhetianjun/buoycast" target="_blank" rel="noopener">Code</a></p>
         </div>
       </li>
-      <li class="proj">
-        <img src="../assets/matchbook.png" width="1100" height="977" alt="Screenshot of the matchbook order book demo" loading="lazy">
-        <div>
-          <h2>matchbook</h2>
-          <p>A limit order book and matching engine in C++ that pairs buy and sell orders across several products. It runs in your browser, so you can place orders and watch them fill.</p>
-          <p class="links"><a href="https://andyhetianjun.github.io/matchbook/">Try it</a><a href="https://github.com/andyhetianjun/matchbook">Code</a></p>
+      <li class="pj-item" data-name="matchbook" data-demo="https://andyhetianjun.github.io/matchbook/">
+        <button type="button" class="pj-pick" aria-controls="pj-view"><span class="pj-num">05</span><span class="pj-name">matchbook</span></button>
+        <div class="pj-more">
+          <ul class="pj-stack"><li>C++20</li><li>WebAssembly</li></ul>
+          <p class="pj-desc">A limit order book and matching engine in C++ that pairs buy and sell orders across several products. It runs in your browser, so you can place orders and watch them fill.</p>
+          <p class="links"><a href="https://andyhetianjun.github.io/matchbook/" target="_blank" rel="noopener">Try it</a><a href="https://github.com/andyhetianjun/matchbook" target="_blank" rel="noopener">Code</a></p>
         </div>
       </li>
-      <li class="proj noimg">
-        <div>
-          <h2>Monthly Spotify Wrapped</h2>
-          <p>Turns your last 4 weeks of Spotify listening into a shareable card with your top artists and songs.</p>
-          <p class="links"><a href="https://github.com/andyhetianjun/monthly-wrapped">Code</a></p>
+      <li class="pj-item" data-name="Monthly Spotify Wrapped" data-image="../assets/monthly-wrapped.jpg" data-alt="Screenshot of Monthly Spotify Wrapped: a card with top artists, top songs, top decade and unique artists">
+        <button type="button" class="pj-pick" aria-controls="pj-view"><span class="pj-num">06</span><span class="pj-name">Monthly Spotify Wrapped</span></button>
+        <div class="pj-more">
+          <ul class="pj-stack"><li>React</li><li>Vite</li><li>Spotify API</li></ul>
+          <p class="pj-desc">Turns your last 4 weeks of Spotify listening into a shareable card with your top artists and songs. A newer version lives on my home page.</p>
+          <p class="links"><a href="https://github.com/andyhetianjun/monthly-wrapped" target="_blank" rel="noopener">Code</a><a href="../">See it on my home page</a></p>
         </div>
       </li>
-      <li class="proj noimg">
-        <div>
-          <h2>URL Elongator</h2>
-          <p>A parody of URL shorteners that turns a link into an absurdly long one that still redirects.</p>
-          <p class="links"><a href="https://github.com/andyhetianjun/longerthannecessary">Code</a></p>
+      <li class="pj-item" data-name="URL Elongator" data-demo="https://longerthannecessary.vercel.app/">
+        <button type="button" class="pj-pick" aria-controls="pj-view"><span class="pj-num">07</span><span class="pj-name">URL Elongator</span></button>
+        <div class="pj-more">
+          <ul class="pj-stack"><li>Next.js</li><li>TypeScript</li></ul>
+          <p class="pj-desc">A parody of URL shorteners that turns a link into an absurdly long one that still redirects.</p>
+          <p class="links"><a href="https://longerthannecessary.vercel.app/" target="_blank" rel="noopener">Try it</a><a href="https://github.com/andyhetianjun/longerthannecessary" target="_blank" rel="noopener">Code</a></p>
         </div>
       </li>
-    </ul>
+        </ol>
+      </section>
+      <section class="pj-view" id="pj-view" aria-label="Live preview" hidden>
+        <div class="pj-bar"><span class="pj-url"></span><a class="pj-open" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+        <div class="pj-stage"></div>
+      </section>
+    </div>
 
     <section class="jobs" aria-labelledby="exp">
       <h2 class="section" id="exp">Experience</h2>
@@ -109,5 +118,6 @@
     <span>Andy He</span>
   </footer>
 </div>
+<script src="../projects.js"></script>
 </body>
 </html>

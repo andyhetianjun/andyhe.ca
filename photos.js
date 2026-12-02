@@ -15,7 +15,6 @@
       p(8, "Andy in a Valentine's photo frame at Jollibee"),
       p(29, "Andy giving a thumbs up in an EEG cap"),
       p(33, "Andy giving a thumbs up on a video call"),
-      p(27, "Andy on a boat looking at a city skyline at dusk")
     ]},
     { name: "Cat", photos: [
       p(28, "A cat asleep in someone's arms", "65% 50%"),
@@ -43,7 +42,6 @@
     ]},
     { name: "Loved ones", photos: [
       p(31, "Friends around a birthday cake"),
-      p(5, "Andy on friends' shoulders on a beach at night", "53% 50%"),
       p(15, "Andy and friends at graduation", "57% 50%"),
       p(30, "Friends sharing dinner at a kitchen table"),
       p(34, "Andy and a friend dressed up"),

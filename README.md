@@ -30,6 +30,17 @@ The site is a handful of pages, so there's no framework and no build tool. `buil
 - **Waterloo card.** Hovering "Waterloo" shows a short note about the University of Waterloo and its co-op program, with a link to the school's About page. Not every company abroad knows the school, so this saves them a search.
 - **Theme** (`style.css`). It's one dark theme with no light mode, so the site always looks the way I designed it. The background has a soft glow and a faint grain, so it feels like leather instead of a flat screen.
 
+- **Right column.** My most recent workout sits at the top right and what I was just listening to sits at the bottom right, so they line up with the top and bottom of the photo.
+
+### Projects
+
+- **The real thing, not screenshots** (`projects/`, `projects.js`). My old screenshots were mostly walls of small text that didn't show what the projects do. On a wide screen, the list is on the left and the selected project's live demo runs on the right, so you can click around in it without leaving the page.
+  - Pointing at a project shows it after a short pause, so sweeping the mouse down the list doesn't load every demo.
+  - Each demo is drawn at desktop width and scaled down, like a small browser window. Tabby is a phone app, so it gets a phone-sized frame.
+  - At most three demos stay loaded at once, to keep the page light.
+  - On phones there's no room for a second window, so each project shows its description, tools and "Try it" link instead.
+- **Experience** sits under the projects, one column per job on a wide screen.
+
 ### Exercise
 
 - **Lifting comes from Hevy** (`lib/hevy.js`). Hevy's public profile only shows my latest workout. So a small Cloudflare Worker (`workers/hevy-sync`) checks every hour and saves each new workout to a Cloudflare D1 database. My older history came from a one-time Hevy export (`scripts/import_hevy_csv.py`).
@@ -75,7 +86,7 @@ While I build, `andyhe.ca` shows an "I'm working on it!" page. The real site liv
 | `album.js`, `home.js`, `live.js` | Album, name sizing, music and latest workout |
 | `wrapped.js` | The Spotify Wrapped card |
 | `exercise/`, `exercise.js`, `muscles.js`, `workout.js` | Exercise page |
-| `projects/`, `reflection/` | Other pages |
+| `projects/`, `projects.js` | Projects page |
 | `functions/` | Cloudflare Pages Functions (the `/api` endpoints, the password gate) |
 | `lib/` | Code shared by the functions and the worker |
 | `workers/hevy-sync/` | The hourly Hevy job |
