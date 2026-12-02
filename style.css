@@ -183,6 +183,15 @@ body.home{height:100vh;height:100dvh;overflow:hidden}
 .rail a,.rail button{display:grid;place-items:center;width:var(--rail);height:var(--rail);border-radius:50%;color:var(--ink);background:none;border:1px solid transparent;padding:0;cursor:pointer}
 .rail a:hover,.rail button:hover{color:var(--rose);border-color:color-mix(in srgb,var(--rose) 40%,transparent)}
 .rail svg{width:19px;height:19px}
+/* UW CS webring: up and down arrows around the webring's lion, at the top of the icon column.
+   Up/down instead of the usual left/right because the column is vertical. The lion is the
+   webring's own icon (MIT licence), drawn as a mask so it takes the same gold and rose hover
+   as the other icons. */
+.rail .ring{display:flex;flex-direction:column;align-items:center;margin-bottom:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.rail .ring a{height:calc(var(--rail) * .62)}
+.rail .ring a.ring-home{height:var(--rail)}
+.rail .ring svg{width:16px;height:16px}
+.ring-lion{display:block;width:27px;height:23px;background:currentColor;-webkit-mask:url(webring.svg) center/contain no-repeat;mask:url(webring.svg) center/contain no-repeat}
 
 .home-nav{grid-area:nav}
 .home-nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none}

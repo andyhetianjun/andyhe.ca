@@ -30,6 +30,7 @@ The site is a handful of pages, so there's no framework and no build tool. `buil
 - **Waterloo card.** Hovering "Waterloo" shows a short note about the University of Waterloo and its co-op program, with a link to the school's About page. Not every company abroad knows the school, so this saves them a search.
 - **Theme** (`style.css`). It's one dark theme with no light mode, so the site always looks the way I designed it. The background has a soft glow and a faint grain, so it feels like leather instead of a flat screen.
 
+- **UW CS webring.** The top of the icon column links to the [webring](https://cs.uwatering.com) for Waterloo CS students. The arrows go up and down instead of left and right because the column is vertical. The lion is the webring's own icon (MIT licence), recoloured gold to match the other icons.
 - **Right column.** My most recent workout sits at the top right and what I was just listening to sits at the bottom right, so they line up with the top and bottom of the photo.
 
 ### Projects

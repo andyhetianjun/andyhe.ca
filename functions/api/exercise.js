@@ -12,7 +12,7 @@ const TZ = "America/Toronto";
 export async function onRequestGet({ env, request, waitUntil }) {
   if (!env.DB) return json({ error: "No lifting database" }, 503);
   const cache = caches.default;
-  const key = new Request(new URL("/__cache/exercise-v4", request.url).toString());
+  const key = new Request(new URL("/__cache/exercise-v5", request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
 
