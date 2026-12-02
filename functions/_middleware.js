@@ -1,50 +1,52 @@
-// Password gate for the test copy of the site.
-// Why: I wanted to build and try the real site on the real domain before showing it to
-// anyone. andyhe.ca shows a "working on it" page; the work in progress lives at /testing.
-// Everything under /testing and /api needs the test password (set as the
-// encrypted variable TEST_PASSWORD in Cloudflare Pages). Everything else is public.
+// The site is public. Two jobs are left for this file:
+// - Old /testing links (from when the site was built behind a password) move to the same
+//   page at the root, so any shared or bookmarked link still works.
+// - /api/spotify-connect, which re-approves Spotify for the site, stays behind Andy's
+//   password (the encrypted variable TEST_PASSWORD in Cloudflare Pages). Nobody else should
+//   be able to connect a different Spotify account to the site.
+// /api/spotify-log checks its own key (it's called by the 30-minute worker).
 const COOKIE = "andyhe_test";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+const PRIVATE = ["/api/spotify-connect"];
 
 export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
   const path = url.pathname;
-  // /api/spotify-log is called by the 30-minute worker, which can't sign in; it checks its own key.
-  const gated = path !== "/api/spotify-log" && (path === "/testing" || path.startsWith("/testing/") || path.startsWith("/api/"));
-  if (!gated) return next();
 
-  if (path === "/testing") return Response.redirect(url.origin + "/testing/", 301);
+  if (path === "/testing" || path.startsWith("/testing/")) {
+    return Response.redirect(url.origin + (path.slice("/testing".length) || "/") + url.search, 301);
+  }
 
   const password = env.TEST_PASSWORD || "";
 
-  if (path === "/testing/login" && request.method === "POST") {
+  if (path === "/login" && request.method === "POST") {
     const form = await request.formData();
     const tried = String(form.get("password") || "");
+    const back = PRIVATE.includes(String(form.get("next"))) ? String(form.get("next")) : "/";
     if (password && (await same(await token(tried), await token(password)))) {
       return new Response(null, {
         status: 303,
         headers: {
-          location: "/testing/",
+          location: back,
           "set-cookie": `${COOKIE}=${await token(password)}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
         },
       });
     }
     await new Promise((r) => setTimeout(r, 800));
-    return loginPage(true);
+    return loginPage(true, back);
   }
+
+  if (!PRIVATE.includes(path)) return next();
 
   const have = readCookie(request.headers.get("cookie") || "", COOKIE);
   if (password && have && (await same(have, await token(password)))) {
     const res = await next();
     const out = new Response(res.body, res);
-    out.headers.set("x-robots-tag", "noindex, nofollow");
     out.headers.set("cache-control", "private, no-store");
     return out;
   }
-
-  if (path.startsWith("/api/")) return new Response("Sign in at /testing first", { status: 401 });
-  return loginPage(false);
+  return loginPage(false, path);
 }
 
 async function token(pw) {
@@ -68,10 +70,10 @@ function readCookie(header, name) {
   return "";
 }
 
-function loginPage(wrong) {
+function loginPage(wrong, next) {
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Test site, Andy He</title>
+<meta name="robots" content="noindex, nofollow"><title>Sign in, Andy He</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
@@ -88,13 +90,14 @@ button{margin-top:12px;font:600 1rem/1 inherit;font-family:inherit;padding:12px 
 a{color:inherit}
 </style></head>
 <body><main>
-<h1>Test site</h1>
-<p>This is Andy's work-in-progress copy. Enter the test password to see it.</p>
-<form method="post" action="/testing/login">
-<label for="pw">Test password</label>
+<h1>Sign in</h1>
+<p>This page is only for Andy.</p>
+<form method="post" action="/login">
+<input type="hidden" name="next" value="${next}">
+<label for="pw">Password</label>
 <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
 ${wrong ? '<p class="err" role="alert">That password didn\'t work. Try again.</p>' : ""}
-<button type="submit">Open test site</button>
+<button type="submit">Continue</button>
 </form>
 <p style="margin-top:32px"><a href="/">Back to andyhe.ca</a></p>
 </main></body></html>`;

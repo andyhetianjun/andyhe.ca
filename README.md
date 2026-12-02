@@ -73,9 +73,9 @@ The site is a handful of pages, so there's no framework and no build tool. `buil
   - Until the log covers a whole window, the card says when counting started.
 - **Connecting Spotify** (`functions/api/spotify-connect.js`, `functions/spotify-callback.js`, `lib/spotify.js`). I approve the site once, and it saves its own sign-in to the database. There's nothing to copy and paste. The approval link only works when made by the site.
 
-### Testing on the real domain
+### Built in private, then made public
 
-While I build, `andyhe.ca` shows an "I'm working on it!" page. The real site lives at `/testing` behind a password (`functions/_middleware.js`), so I can try everything on the real domain before anyone sees it.
+I built the site at `andyhe.ca/testing` behind a password, so I could try everything on the real domain before anyone saw it. Now that it's public, old `/testing` links send people to the same page at the root (`functions/_middleware.js`). The only page still behind my password is the one that connects Spotify to the site, so nobody else can connect a different account.
 
 ## Files
 
@@ -93,7 +93,6 @@ While I build, `andyhe.ca` shows an "I'm working on it!" page. The real site liv
 | `workers/spotify-log/` | The 30-minute Spotify log job |
 | `db/` | Database tables and one-time fixes |
 | `scripts/` | One-time importers for Hevy, Strava and Spotify downloads |
-| `coming-soon/` | The public "working on it" page |
 
 ## Running it
 
