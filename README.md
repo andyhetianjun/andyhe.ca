@@ -39,7 +39,7 @@ The site is a handful of pages, so there's no framework and no build tool. `buil
   - Each demo is drawn at desktop width and scaled down, like a small browser window. Tabby is a phone app, so it gets a phone-sized frame.
   - At most three demos stay loaded at once, to keep the page light.
   - On phones there's no room for a second window, so each project shows its description, tools and "Try it" link instead.
-- **Experience** sits under the projects, one column per job on a wide screen.
+- **No work history here.** My experience is on my resume (linked from the home page), so this page is only about things I built.
 
 ### Exercise
 

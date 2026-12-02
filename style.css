@@ -124,16 +124,7 @@ h1.page{font:800 clamp(3rem,10vw,4.5rem)/.9 var(--display);margin:0 0 12px}
   .pj-shot.pj-phone iframe{position:static;width:min(390px,100%);height:min(780px,100%);border-radius:28px;border:8px solid #1d2433}
   .pj-shot.pj-image{background:#0d121b}
   .pj-shot.pj-image img{width:100%;height:100%;object-fit:contain;display:block}
-  .pj-wrap .jobs{margin-top:72px}
-  .pj-wrap .jobs > .job{display:inline-block;vertical-align:top;width:calc((100% - 64px) / 3);margin:0 28px 24px 0}
-  .pj-wrap .jobs > .job:nth-of-type(3n){margin-right:0}
 }
-.jobs{margin-top:56px}
-.jobs h2.section{font:800 2.4rem/1 var(--display);margin:0 0 20px}
-.job{margin:0 0 24px}
-.job h3{margin:0;font-size:1.1rem}
-.job .when{margin:0 0 6px;color:var(--muted);font-size:.92rem}
-.job ul{margin:0;padding-left:1.15rem}
 
 /* Lifting post */
 .post{max-width:30rem;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
