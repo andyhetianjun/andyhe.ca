@@ -4,13 +4,15 @@
 // and the latest run with its route shape.
 // Why only the past year: it keeps the page about where I am now, and every number on the
 // page (totals, calendar, chart) covers the same window so they agree with each other.
+import { safeTitle } from "../../lib/titles.js";
+
 const TTL = 600;
 const TZ = "America/Toronto";
 
 export async function onRequestGet({ env, request, waitUntil }) {
   if (!env.DB) return json({ error: "No lifting database" }, 503);
   const cache = caches.default;
-  const key = new Request(new URL("/__cache/exercise-v3", request.url).toString());
+  const key = new Request(new URL("/__cache/exercise-v4", request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
 
@@ -35,7 +37,9 @@ export async function onRequestGet({ env, request, waitUntil }) {
   for (const w of workouts) {
     const d = day.format(new Date(w.start_time));
     byId[w.id] = { date: d, title: w.title };
-    (days[d] ||= { lift: 0, run: 0 }).lift++;
+    const dd = (days[d] ||= { lift: 0, run: 0, titles: [] });
+    dd.lift++;
+    dd.titles.push({ kind: "lift", title: safeTitle(w.title, "Workout") });
     const m = (new Date(w.end_time) - new Date(w.start_time)) / 60000;
     if (m > 0 && m < 600) minutes += m;
   }
@@ -79,13 +83,15 @@ export async function onRequestGet({ env, request, waitUntil }) {
   let km = 0, runMinutes = 0;
   for (const r of runs) {
     const d = day.format(new Date(r.start_time));
-    (days[d] ||= { lift: 0, run: 0 }).run++;
+    const dd = (days[d] ||= { lift: 0, run: 0, titles: [] });
+    dd.run++;
+    dd.titles.push({ kind: "run", title: safeTitle(r.name, "Run") });
     km += r.distance_km || 0;
     runMinutes += (r.moving_seconds || 0) / 60;
   }
   const last = allRuns[allRuns.length - 1];
   const latest_run = last
-    ? { id: last.id, name: last.name, start_time: last.start_time, date: day.format(new Date(last.start_time)),
+    ? { id: last.id, name: safeTitle(last.name, "Run"), start_time: last.start_time, date: day.format(new Date(last.start_time)),
         distance_km: last.distance_km, moving_seconds: last.moving_seconds, elevation_m: last.elevation_m, route: last.route || null }
     : null;
 

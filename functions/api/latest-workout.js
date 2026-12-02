@@ -1,13 +1,14 @@
 // GET /api/latest-workout
 // Andy's most recent workout from his public Hevy profile. Each time Hevy is asked,
 // the workout is also saved to the lifting database (the hourly check does the same).
+import { safeTitle } from "../../lib/titles.js";
 import { fetchLatestWorkout, saveWorkout } from "../../lib/hevy.js";
 
 const TTL = 300; // seconds to reuse a result before asking Hevy again
 
 export async function onRequestGet({ env, request, waitUntil }) {
   const cache = caches.default;
-  const key = new Request(new URL("/__cache/latest-workout-v2", request.url).toString());
+  const key = new Request(new URL("/__cache/latest-workout-v3", request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
 
@@ -20,6 +21,7 @@ export async function onRequestGet({ env, request, waitUntil }) {
     try { workout = await newestSaved(env.DB); } catch (e) {}
   }
   if (!workout) return json({ error: "Couldn't reach Hevy" }, 502);
+  workout = { ...workout, title: safeTitle(workout.title, "Workout") };
 
   const res = json({ workout }, 200, TTL);
   waitUntil(cache.put(key, res.clone()));

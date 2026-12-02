@@ -121,10 +121,12 @@
         if (typeof v === "number") v = { lift: v, run: 0 };
         if (v.lift || v.run) { cell.classList.add(v.lift && v.run ? "both" : v.lift ? "lift" : "run"); count++; }
         if (v.run) hasRuns = true;
-        var what = [];
-        if (v.lift) what.push(v.lift > 1 ? v.lift + " lifts" : "Lift");
-        if (v.run) what.push(v.run > 1 ? v.run + " runs" : "Run");
-        cell.dataset.label = (what.length ? what.join(" + ") : "Rest day") + " · " + niceDate(key, true);
+        // The pop-up shows the date, then each workout or run by the title I gave it.
+        var lines = [niceDate(key, true)];
+        if (v.titles && v.titles.length) v.titles.forEach(function (x) { lines.push((x.kind === "run" ? "Run: " : "Lift: ") + x.title); });
+        else if (v.lift || v.run) { if (v.lift) lines.push(v.lift > 1 ? v.lift + " lifts" : "Lift"); if (v.run) lines.push(v.run > 1 ? v.run + " runs" : "Run"); }
+        else lines.push("Rest day");
+        cell.dataset.label = lines.join("\n");
         c.appendChild(cell);
       }
       grid.appendChild(c);
@@ -136,7 +138,7 @@
     if (hasRuns) document.querySelectorAll("#cal-legend .run-only").forEach(function (li) { li.hidden = false; });
     grid.addEventListener("pointermove", function (e) {
       var c = e.target.closest(".day"); if (!c || !c.dataset.label) { hideTip(); return; }
-      var parts = c.dataset.label.split(" · ");
+      var parts = c.dataset.label.split("\n");
       showTip(e.clientX, e.clientY, parts);
     });
     grid.addEventListener("pointerleave", hideTip);
