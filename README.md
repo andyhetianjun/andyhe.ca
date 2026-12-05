@@ -20,10 +20,11 @@ The site is a handful of pages, so there's no framework and no build tool. `buil
 ### Home page
 
 - **Photo album** (`album.js`, `photos.js`). The photos are in groups: Me, Cat, Nature, Loved ones and Food. The first photo in each group is its cover.
-  - Left alone, the album moves to the next group's cover every 5 seconds, so visitors see a little of everything.
-  - Hovering pins the photo, and scrolling flips through that group. Since the page itself never scrolls, the scroll wheel can mean "next photo".
-  - When the mouse leaves, the album carries on. Coming back to a group starts again from its cover.
-  - On phones, swiping does the same thing.
+  - Left alone, the album moves to the next group's cover every 3 seconds, so visitors see a little of everything without waiting long on one photo.
+  - It works in two directions, like a grid: left and right change group, up and down go through the photos in that group. That's sideways and up/down scrolling on a trackpad, the arrow keys, or swiping on a phone.
+  - Most mouse wheels only scroll up and down, so pointing at the photo shows ‹ › buttons for changing group (Shift + scroll works too).
+  - Changing group always lands on the group's cover, even when going back to the group you just left. The cover is the photo I chose to stand for the group, so sideways is for browsing groups, and only up/down goes deeper into one.
+  - Hovering pins the photo, so it doesn't move while someone is looking. When the mouse leaves, the album carries on.
   - A group's other photos only download when someone looks at that group, so the page stays light.
   - Photos are resized to 1400 px, and their location data is removed.
 - **Name.** "Andy He" and "CS @ Waterloo" are the same width (`home.js` measures them), so they read as one block. My Chinese name, 何天俊, runs down the left side with its pinyin.
